@@ -1,0 +1,64 @@
+name: Auto Unzip & Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Find and Extract ZIP File
+        id: extract_zip
+        run: |
+          mkdir -p extracted_site
+          # Repo ထဲက .zip ဖိုင်ကို အလိုအလျောက် ရှာခြင်း (ပထမတွေ့တဲ့ .zip ကို ယူမည်)
+          ZIP_FILE=$(find . -maxdepth 3 -name "*.zip" -not -path "./.git/*" | head -n 1)
+
+          if [ -z "$ZIP_FILE" ]; then
+            echo "Error: Repository ထဲတွင် .zip ဖိုင် မတွေ့ပါ။"
+            exit 1
+          fi
+
+          echo "Found ZIP: $ZIP_FILE"
+          unzip -q "$ZIP_FILE" -d extracted_site
+
+          # အကယ်၍ zip ဖြည်လိုက်တဲ့အခါ folder တစ်ခုတည်း ထပ်ခံနေခဲ့ရင် (ဥပမာ extracted_site/digital-launcher-web/index.html)
+          # index.html ရှိရာ folder ကို root ဆီ ရွှေ့ပေးခြင်း
+          if [ ! -f "extracted_site/index.html" ]; then
+            SUB_INDEX=$(find extracted_site -name "index.html" | head -n 1)
+            if [ -n "$SUB_INDEX" ]; then
+              SUB_DIR=$(dirname "$SUB_INDEX")
+              mv "$SUB_DIR"/* extracted_site/
+            fi
+          fi
+
+          ls -la extracted_site
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "extracted_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
