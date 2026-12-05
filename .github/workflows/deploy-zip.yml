@@ -28,7 +28,6 @@ jobs:
         id: extract_zip
         run: |
           mkdir -p extracted_site
-          # Repo ထဲက .zip ဖိုင်ကို အလိုအလျောက် ရှာခြင်း (ပထမတွေ့တဲ့ .zip ကို ယူမည်)
           ZIP_FILE=$(find . -maxdepth 3 -name "*.zip" -not -path "./.git/*" | head -n 1)
 
           if [ -z "$ZIP_FILE" ]; then
@@ -39,8 +38,6 @@ jobs:
           echo "Found ZIP: $ZIP_FILE"
           unzip -q "$ZIP_FILE" -d extracted_site
 
-          # အကယ်၍ zip ဖြည်လိုက်တဲ့အခါ folder တစ်ခုတည်း ထပ်ခံနေခဲ့ရင် (ဥပမာ extracted_site/digital-launcher-web/index.html)
-          # index.html ရှိရာ folder ကို root ဆီ ရွှေ့ပေးခြင်း
           if [ ! -f "extracted_site/index.html" ]; then
             SUB_INDEX=$(find extracted_site -name "index.html" | head -n 1)
             if [ -n "$SUB_INDEX" ]; then
@@ -53,6 +50,8 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload Artifact
         uses: actions/upload-pages-artifact@v3
