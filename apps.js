@@ -30,7 +30,7 @@ window.APP_CATALOG = [
     size: "",
     icon: "♫",
     theme: "hymn",
-    downloadUrl: ""
+    downloadUrl: "https://github.com/rhingling25498-web/SBC-Apk-download/releases/download/V1.0.0/SBC-Hymn-Book.apk"
   },
   {
     id: "kcho-keyboard",
