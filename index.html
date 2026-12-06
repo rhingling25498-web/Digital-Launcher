@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1b">
+  <meta name="description" content="Digital Launcher — discover and download useful apps built with care.">
+  <title>Digital Launcher — Your Apps. Your Digital World.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="floating-layer" aria-hidden="true"><span>✦</span><span>＋</span><span>◇</span><span>✧</span><span>·</span><span>✦</span></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Digital Launcher home">
+      <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 29 18 43 23 29 28 24 43 19 28 5 23 19 18Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/><circle cx="24" cy="23" r="4" fill="currentColor"/></svg></span>
+      <span><b>DIGITAL<span>LAUNCHER</span></b><small data-i18n="tagline">YOUR APPS. YOUR DIGITAL WORLD.</small></span>
+    </a>
+    <nav class="desktop-nav" id="desktopNav"><a class="active" href="#home" data-i18n="navHome">Home</a><a href="#apps" data-i18n="navApps">Applications</a><a href="#about" data-i18n="navAbout">About</a></nav>
+    <div class="header-actions">
+      <button class="language-toggle" id="languageToggle" type="button" aria-label="Change language"><span>文</span><b id="languageLabel">မြန်မာ</b></button>
+      <a class="header-cta" href="#apps"><span data-i18n="explore">Explore apps</span> <span>↗</span></a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i><span data-i18n="eyebrow">INDEPENDENT APP COLLECTION</span></div>
+        <h1 data-i18n-html="heroTitle">Ideas become<br><span>digital experiences.</span></h1>
+        <p class="hero-lead" data-i18n="heroLead">A home for useful apps, thoughtful tools, and projects built with passion. Explore the collection and find something made for you.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#apps"><span data-i18n="exploreCollection">Explore applications</span> <span>↘</span></a><a class="text-link" href="#about"><span data-i18n="meetDeveloper">Meet the developer</span> <span>→</span></a></div>
+        <div class="hero-proof"><div class="proof-avatars"><span>D</span><span>L</span><span>+</span></div><p><b data-i18n="builtIndependently">Built independently</b><br><small data-i18n="madeUseful">Designed with care. Made to be useful.</small></p></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract digital launcher artwork">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="orbit-dot dot-a"></div><div class="orbit-dot dot-b"></div><div class="orbit-dot dot-c"></div>
+        <div class="glass-panel panel-back"><span class="panel-chip">DL / 001</span><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="launcher-core"><div class="core-star">✦</div><span>DIGITAL</span><b>LAUNCHER</b><small>CREATIVE • TECHNOLOGY • APPS</small></div>
+        <div class="glass-panel panel-front"><span class="live-dot"></span><span data-i18n="madeToExplore">MADE TO EXPLORE</span><b id="heroAppCount">06+</b></div>
+        <div class="art-caption" data-i18n="artCaption">A LITTLE PLACE FOR BIG IDEAS <span>✳</span></div>
+      </div>
+    </section>
+
+    <section class="stats wrap">
+      <div><b id="statApps">06</b><span data-i18n="statProjects">PROJECTS IN THE COLLECTION</span></div><div><b>01</b><span data-i18n="statCreator">INDEPENDENT CREATOR</span></div><div><b>∞</b><span data-i18n="statIdeas">IDEAS IN PROGRESS</span></div>
+    </section>
+
+    <section class="apps-section wrap" id="apps">
+      <div class="section-heading">
+        <div><div class="eyebrow"><i></i><span data-i18n="collection">THE COLLECTION</span></div><h2 data-i18n-html="sectionTitle">Explore the <span>applications.</span></h2><p data-i18n="sectionLead">Small tools and meaningful projects, all in one place.</p></div>
+        <div class="app-count"><b id="appCount">06</b><span data-i18n="appsProjects">APPS & PROJECTS</span></div>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search applications..." aria-label="Search applications"></label>
+        <div class="filters" id="filters" role="group" aria-label="Filter apps"></div>
+      </div>
+      <div class="app-grid" id="appGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden data-i18n="noResults">No applications match your search.</div>
+      <p class="collection-note"><span>✳</span><span data-i18n="moreProjects">More projects will be added as they are released.</span></p>
+    </section>
+
+    <section class="about-section" id="about"><div class="wrap about-inner"><div><div class="eyebrow"><i></i><span data-i18n="aboutEyebrow">ABOUT DIGITAL LAUNCHER</span></div><h2 data-i18n-html="aboutTitle">Created with curiosity.<br><span>Shared with everyone.</span></h2></div><p data-i18n="aboutText">Digital Launcher is an independent home for applications and digital projects. The goal is simple: build useful experiences, keep improving, and make them easy for everyone to discover.</p></div></section>
+  </main>
+  <footer class="site-footer wrap"><a class="brand footer-brand" href="#home"><span class="brand-mark">✦</span><span><b>DIGITAL<span>LAUNCHER</span></b><small data-i18n="tagline">YOUR APPS. YOUR DIGITAL WORLD.</small></span></a><p>© <span id="year"></span> Digital Launcher. <span data-i18n="footerMade">Made with purpose.</span></p><a href="#home" class="back-top" data-i18n="backTop">BACK TO TOP ↑</a></footer>
+  <script src="apps.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
